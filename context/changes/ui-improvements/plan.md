@@ -347,7 +347,7 @@ None: no schema, routes or stored data change. Translation keys change in place;
 #### Manual
 
 - [x] 2.6 A read book at 1280 px matches "Szczegóły książki.png" — 4bae4f3
-- [x] 2.7 Unread, anonymous and no-comment variants show no status card, no "Mój komentarz" and no comments block as appropriate
+- [x] 2.7 Unread, anonymous and no-comment variants show no status card, no "Mój komentarz" and no comments block as appropriate — 4bae4f3
 - [x] 2.8 The owner sees Edytuj and Usuń on the right of the title row; a non-owner does not — 4bae4f3
 
 ### Phase 3: Book detail: unread state
@@ -365,20 +365,20 @@ None: no schema, routes or stored data change. Translation keys change in place;
 
 - [x] 3.7 An unread book at 1280 px matches "Książka – do oznaczenia.png" — 63ba8a1
 - [x] 3.8 Keyboard selection of rating tiles works with clearly visible checked and focused states — 63ba8a1
-- [x] 3.9 Submitting with an empty date shows the validation message inside the card
+- [x] 3.9 Submitting with an empty date shows the validation message inside the card — 63ba8a1
 
 ### Phase 4: Visual gate and sign-off
 
 #### Automated
 
-- [x] 4.1 Full test suite passes
-- [x] 4.2 Static analysis and lint pass
-- [x] 4.3 Only the intended 14 baselines are refreshed
-- [x] 4.4 The whole visual and behavioural suite passes on desktop and mobile
-- [x] 4.5 UI-contract scan prints nothing
+- [x] 4.1 Full test suite passes — 23b4cb4
+- [x] 4.2 Static analysis and lint pass — 23b4cb4
+- [x] 4.3 Only the intended 14 baselines are refreshed — 23b4cb4
+- [x] 4.4 The whole visual and behavioural suite passes on desktop and mobile — 23b4cb4
+- [x] 4.5 UI-contract scan prints nothing — 23b4cb4
 
 #### Manual
 
-- [x] 4.6 At 390 px all three views stack correctly with no horizontal scroll
-- [x] 4.7 Each refreshed baseline was compared with its mockup and the delta recorded in `change.md` Notes
-- [x] 4.8 `AGENTS.md` UI contract section mentions the new classes, the partial and the archived tokens path
+- [x] 4.6 At 390 px all three views stack correctly with no horizontal scroll — 23b4cb4
+- [x] 4.7 Each refreshed baseline was compared with its mockup and the delta recorded in `change.md` Notes — 23b4cb4
+- [x] 4.8 `AGENTS.md` UI contract section mentions the new classes, the partial and the archived tokens path — 23b4cb4
