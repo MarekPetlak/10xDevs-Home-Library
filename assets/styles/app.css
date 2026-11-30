@@ -370,6 +370,8 @@ a.badge:focus-visible {
     font-weight: 400;
     font-size: 0.9rem;
     margin-right: 0.35rem;
+    margin-bottom: 0.35rem;
+    white-space: normal;
 }
 
 .tag-chip:hover {

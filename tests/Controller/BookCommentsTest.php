@@ -53,6 +53,9 @@ final class BookCommentsTest extends WebTestCase
         self::assertStringContainsString('Świetna książka.', $block);
         self::assertStringContainsString('a***@example.com', $block);
         self::assertStringContainsString('4/5', $block);
+        // The viewer has not read the book: no status card, even though someone else rated it.
+        self::assertSelectorNotExists('.status-rating');
+        self::assertSelectorNotExists('aside .badge.text-bg-success');
         // Read date and raw e-mail never reach the page.
         self::assertStringNotContainsString('15.09.2026', $this->html());
         self::assertStringNotContainsString('anna@example.com', $this->html());

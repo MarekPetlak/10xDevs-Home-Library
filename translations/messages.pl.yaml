@@ -46,6 +46,7 @@ book:
         edit: Edytuj
         delete: Usuń
         updated: Zaktualizowano
+        details: Szczegóły książki
     delete:
         confirm: Książka zniknie ze wszystkich list. Oceny i komentarze innych użytkowników zostaną zachowane. Kontynuować?
     new:

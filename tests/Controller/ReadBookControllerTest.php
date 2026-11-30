@@ -97,6 +97,7 @@ final class ReadBookControllerTest extends WebTestCase
 
         self::assertCount(1, $crawler->filter('aside .badge.text-bg-success'));
         self::assertStringContainsString('4/5', $crawler->filter('aside .status-rating')->text());
+        self::assertSame('4', trim($crawler->filter('aside .status-rating-value')->text()));
         self::assertStringContainsString('01.10.2026', $crawler->filter('aside')->text());
         self::assertCount(1, $crawler->filter('dl'));
         self::assertSelectorExists('form[action$="/read/remove"]');

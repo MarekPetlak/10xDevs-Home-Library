@@ -24,7 +24,7 @@
     </header>
 
     <div class="detail-layout">
-        <aside class="detail-aside">
+        <aside class="detail-aside" aria-label="{{ 'book.show.details'|trans }}">
             {% if app.user and readBook %}
                 <div class="card card-roomy mb-3">
                     <div class="card-body">
@@ -84,7 +84,10 @@
                         <div class="card card-roomy">
                             <div class="card-body">
                                 <h2 class="section-heading">{{ 'reading.form.heading'|trans }}</h2>
-                                {{ form(readForm, {attr: {class: 'form-roomy'}}) }}
+                                {# form-roomy belongs on the <form> only: attr passed to form() would also land on the inner div. #}
+                                {{ form_start(readForm, {attr: {class: 'form-roomy'}}) }}
+                                    {{ form_widget(readForm) }}
+                                {{ form_end(readForm, {render_rest: false}) }}
                             </div>
                         </div>
                     </section>
