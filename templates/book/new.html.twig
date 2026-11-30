@@ -3,18 +3,10 @@
 {% block title %}{{ 'book.new.title'|trans }} - {{ parent() }}{% endblock %}
 
 {% block body_content %}
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <h1 class="h3 mb-3">{{ 'book.new.heading'|trans }}</h1>
+    <div class="page-column-form">
+        <h1 class="page-title">{{ 'book.new.heading'|trans }}</h1>
+        <p class="page-subtitle">{{ 'book.new.subtitle'|trans }}</p>
 
-            {% if duplicates is defined and duplicates is not empty %}
-                {{ include('book/_duplicate_warning.html.twig') }}
-            {% else %}
-                {# "Add anyway" only exists next to the warning; mark it rendered so form() skips it. #}
-                {% do form.confirm_duplicate.setRendered %}
-            {% endif %}
-
-            {{ form(form) }}
-        </div>
+        {{ include('book/_form_card.html.twig', {form: form, duplicates: duplicates|default([])}) }}
     </div>
 {% endblock %}

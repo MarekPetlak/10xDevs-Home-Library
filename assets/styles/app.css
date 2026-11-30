@@ -234,6 +234,67 @@ a.badge:focus-visible {
     border-bottom: var(--bs-border-width) solid var(--bs-border-color);
 }
 
+/* ---- Page layout (layout properties only; colours stay in the token block) ---- */
+:root {
+    --app-form-width: 42.5rem;
+    --app-title-size: 2.7rem;
+    --app-subtitle-size: 1.15rem;
+    --app-card-roomy-space: 1.75rem;
+}
+
+@media (max-width: 575.98px) {
+    :root {
+        --app-title-size: 1.9rem;
+        --app-subtitle-size: 1.05rem;
+        --app-card-roomy-space: 1.25rem;
+    }
+}
+
+.page-title {
+    font-size: var(--app-title-size);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.page-subtitle {
+    font-size: var(--app-subtitle-size);
+    color: var(--bs-secondary-color);
+    margin-bottom: 1.75rem;
+}
+
+.page-column-form {
+    max-width: var(--app-form-width);
+    margin-inline: auto;
+}
+
+.card-roomy {
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: calc(1rem - var(--bs-card-border-width));
+    --bs-card-spacer-x: var(--app-card-roomy-space);
+    --bs-card-spacer-y: var(--app-card-roomy-space);
+}
+
+/* Roomy controls, scoped to the form so the login and search forms keep their size. */
+.form-roomy .form-label {
+    font-weight: 600;
+}
+
+.form-roomy .form-control,
+.form-roomy .form-select {
+    min-height: 3rem;
+    padding-block: 0.625rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.625rem;
+}
+
+.form-roomy .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    border-radius: 0.625rem;
+}
+
 /* ---- Icons (Symfony UX Icons: inline SVG, fill currentColor, 1em; see assets/icons/) ---- */
 .icon {
     vertical-align: -0.125em;

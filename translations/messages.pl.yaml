@@ -51,6 +51,7 @@ book:
     new:
         title: Dodaj książkę
         heading: Dodaj książkę do wspólnej kolekcji
+        subtitle: Książka będzie widoczna dla wszystkich czytelników.
     edit:
         title: Edytuj książkę
         heading: Edytuj książkę
@@ -58,13 +59,13 @@ book:
     form:
         title: Tytuł
         authors: Autorzy
-        authors_help: imię i nazwisko, oddziel autorów przecinkami
+        authors_help: Imię i nazwisko, oddziel autorów przecinkami.
         isbn: ISBN
         publication_year: Rok wydania
         category: Kategoria
         category_placeholder: Wybierz kategorię
         tags: Tagi
-        tags_help: do pięciu, oddzielone przecinkami
+        tags_help: Do pięciu, oddzielone przecinkami.
         description: Opis
         submit: Zapisz książkę
         confirm_duplicate: Dodaj mimo to

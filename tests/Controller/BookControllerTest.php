@@ -53,6 +53,11 @@ final class BookControllerTest extends WebTestCase
         }
         self::assertSelectorTextContains('nav a[href="/books/new"]', 'Dodaj książkę');
         self::assertSelectorTextContains('select[name="book[category]"]', 'Literatura faktu');
+        self::assertSelectorTextContains('.page-subtitle', 'Książka będzie widoczna dla wszystkich czytelników.');
+        self::assertSelectorExists('.card.card-roomy form[name="book"]');
+        self::assertSelectorExists('.card form.row.form-roomy');
+        self::assertSelectorExists('.col-md-6 input[name="book[isbn]"]');
+        self::assertSelectorExists('.col-md-6 input[name="book[publicationYear]"]');
     }
 
     public function testValidSubmitPersistsBookAndRedirectsWithFlash(): void
