@@ -26,6 +26,7 @@ final class MarkReadType extends AbstractType
                 'choices' => [1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5],
                 'expanded' => true,
                 'multiple' => false,
+                'attr' => ['class' => 'rating-choices'],
                 'choice_translation_domain' => false,
             ])
             ->add('readOn', DateType::class, [

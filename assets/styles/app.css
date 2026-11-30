@@ -397,6 +397,48 @@ a.badge:focus-visible {
     color: var(--bs-secondary-color);
 }
 
+/* ---- Mark-read form: rating as a row of tiles (native radios stay in place, so keyboard behaviour is unchanged) ---- */
+.form-roomy textarea.form-control {
+    min-height: 8.5rem;
+}
+
+.rating-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.rating-choices .form-check {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    background-color: var(--app-surface);
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: 0.5rem;
+}
+
+.rating-choices .form-check-input {
+    float: none;
+    flex-shrink: 0;
+    margin: 0 0 0 0.875rem;
+}
+
+.rating-choices .form-check-label {
+    padding: 0.625rem 0.875rem 0.625rem 0.5rem;
+    cursor: pointer;
+}
+
+.rating-choices .form-check:has(.form-check-input:checked) {
+    border-color: var(--app-accent);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+.rating-choices .form-check:focus-within {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
 /* ---- Icons (Symfony UX Icons: inline SVG, fill currentColor, 1em; see assets/icons/) ---- */
 .icon {
     vertical-align: -0.125em;

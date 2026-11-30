@@ -338,34 +338,34 @@ None: no schema, routes or stored data change. Translation keys change in place;
 
 #### Automated
 
-- [x] 2.1 Twig and translation lint pass
-- [x] 2.2 Detail, privacy and edit tests pass
-- [x] 2.3 UI-contract scan prints nothing
-- [x] 2.4 Behavioural E2E passes with the new button text
-- [x] 2.5 Untouched views keep their baselines
+- [x] 2.1 Twig and translation lint pass — 4bae4f3
+- [x] 2.2 Detail, privacy and edit tests pass — 4bae4f3
+- [x] 2.3 UI-contract scan prints nothing — 4bae4f3
+- [x] 2.4 Behavioural E2E passes with the new button text — 4bae4f3
+- [x] 2.5 Untouched views keep their baselines — 4bae4f3
 
 #### Manual
 
-- [x] 2.6 A read book at 1280 px matches "Szczegóły książki.png"
+- [x] 2.6 A read book at 1280 px matches "Szczegóły książki.png" — 4bae4f3
 - [x] 2.7 Unread, anonymous and no-comment variants show no status card, no "Mój komentarz" and no comments block as appropriate
-- [x] 2.8 The owner sees Edytuj and Usuń on the right of the title row; a non-owner does not
+- [x] 2.8 The owner sees Edytuj and Usuń on the right of the title row; a non-owner does not — 4bae4f3
 
 ### Phase 3: Book detail: unread state
 
 #### Automated
 
-- [ ] 3.1 Twig and translation lint pass
-- [ ] 3.2 Mark-read and comment tests pass
-- [ ] 3.3 Static analysis passes
-- [ ] 3.4 UI-contract scan prints nothing
-- [ ] 3.5 Behavioural E2E passes
-- [ ] 3.6 Untouched views keep their baselines
+- [x] 3.1 Twig and translation lint pass
+- [x] 3.2 Mark-read and comment tests pass
+- [x] 3.3 Static analysis passes
+- [x] 3.4 UI-contract scan prints nothing
+- [x] 3.5 Behavioural E2E passes
+- [x] 3.6 Untouched views keep their baselines
 
 #### Manual
 
-- [ ] 3.7 An unread book at 1280 px matches "Książka – do oznaczenia.png"
-- [ ] 3.8 Keyboard selection of rating tiles works with clearly visible checked and focused states
-- [ ] 3.9 Submitting with an empty date shows the validation message inside the card
+- [x] 3.7 An unread book at 1280 px matches "Książka – do oznaczenia.png"
+- [x] 3.8 Keyboard selection of rating tiles works with clearly visible checked and focused states
+- [x] 3.9 Submitting with an empty date shows the validation message inside the card
 
 ### Phase 4: Visual gate and sign-off
 

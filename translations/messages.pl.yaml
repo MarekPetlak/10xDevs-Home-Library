@@ -113,7 +113,7 @@ comments:
 reading:
     form:
         heading: Oznacz jako przeczytaną
-        rating: Ocena (1-5)
+        rating: Ocena (1–5)
         read_on: Data przeczytania
         comment: Komentarz
         submit: Zapisz jako przeczytaną

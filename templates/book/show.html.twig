@@ -81,8 +81,12 @@
             {% if app.user %}
                 {% if not readBook and readForm %}
                     <section>
-                        <h2 class="h5">{{ 'reading.form.heading'|trans }}</h2>
-                        {{ form(readForm) }}
+                        <div class="card card-roomy">
+                            <div class="card-body">
+                                <h2 class="section-heading">{{ 'reading.form.heading'|trans }}</h2>
+                                {{ form(readForm, {attr: {class: 'form-roomy'}}) }}
+                            </div>
+                        </div>
                     </section>
                 {% endif %}
 
