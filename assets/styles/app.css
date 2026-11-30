@@ -276,7 +276,8 @@ a.badge:focus-visible {
 }
 
 /* Roomy controls, scoped to the form so the login and search forms keep their size. */
-.form-roomy .form-label {
+.form-roomy .form-label,
+.form-roomy .col-form-label {
     font-weight: 600;
 }
 
