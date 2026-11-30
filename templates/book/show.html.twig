@@ -5,8 +5,11 @@
 {% block body_content %}
     <p><a href="{{ path('book_index') }}">{{ ux_icon('bi:arrow-left', {class: 'icon'}) }} {{ 'book.show.back'|trans }}</a></p>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
-        <h1 class="h3 mb-0">{{ book.title }}</h1>
+    <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="page-title page-title-detail">{{ book.title }}</h1>
+            <p class="detail-authors mb-0">{{ book.authors|map(a => a.fullName)|join(', ') }}</p>
+        </div>
         <div class="d-flex flex-wrap align-items-start gap-2">
             {% if is_granted('BOOK_EDIT', book) %}
                 <a class="btn btn-primary btn-sm" href="{{ path('book_edit', {id: book.id}) }}">{{ 'book.show.edit'|trans }}</a>
@@ -18,81 +21,102 @@
                 </form>
             {% endif %}
         </div>
-    </div>
-    <p class="text-body-secondary">{{ book.authors|map(a => a.fullName)|join(', ') }}</p>
+    </header>
 
-    <dl class="row">
-        <dt class="col-sm-3">{{ 'book.form.isbn'|trans }}</dt>
-        <dd class="col-sm-9">{{ book.isbn }}</dd>
+    <div class="detail-layout">
+        <aside class="detail-aside" aria-label="{{ 'book.show.details'|trans }}">
+            {% if app.user and readBook %}
+                <div class="card card-roomy mb-3">
+                    <div class="card-body">
+                        <p class="mb-3"><span class="badge text-bg-success rounded-pill">{{ ux_icon('bi:check-circle', {class: 'icon'}) }} {{ 'book.index.read'|trans }}</span></p>
+                        <p class="status-rating mb-3">{{ ux_icon('bi:star-fill', {class: 'icon icon-accent-2'}) }} <span class="visually-hidden">{{ 'book.index.rating'|trans({'%rating%': readBook.rating}) }}</span><span aria-hidden="true"><span class="status-rating-value">{{ readBook.rating }}</span><span class="status-rating-max">/5</span></span></p>
+                        <p class="mb-0"><span class="text-body-secondary">{{ 'reading.show.read_on'|trans }}:</span> {{ readBook.readOn|date('d.m.Y') }}</p>
+                    </div>
+                </div>
+            {% endif %}
 
-        <dt class="col-sm-3">{{ 'book.form.publication_year'|trans }}</dt>
-        <dd class="col-sm-9">{{ book.publicationYear }}</dd>
+            <div class="card card-roomy mb-3">
+                <div class="card-body">
+                    <dl class="meta-list mb-0">
+                        <dt>{{ 'book.form.category'|trans }}</dt>
+                        <dd>{{ book.category.translationKey|trans }}</dd>
 
-        <dt class="col-sm-3">{{ 'book.form.category'|trans }}</dt>
-        <dd class="col-sm-9">{{ book.category.translationKey|trans }}</dd>
+                        <dt>{{ 'book.form.publication_year'|trans }}</dt>
+                        <dd>{{ book.publicationYear }}</dd>
 
-        {% if book.tags is not empty %}
-            <dt class="col-sm-3">{{ 'book.form.tags'|trans }}</dt>
-            <dd class="col-sm-9">
-                {% for tag in book.tags %}<a class="badge text-bg-secondary text-decoration-none me-1" href="{{ path('tag_show', {slug: tag.slug}) }}">{{ tag.name }}</a>{% endfor %}
-            </dd>
-        {% endif %}
+                        <dt>{{ 'book.form.isbn'|trans }}</dt>
+                        <dd>{{ book.isbn }}</dd>
 
-        {% if book.description %}
-            <dt class="col-sm-3">{{ 'book.form.description'|trans }}</dt>
-            <dd class="col-sm-9">{{ book.description|nl2br }}</dd>
-        {% endif %}
+                        {% if book.tags is not empty %}
+                            <dt>{{ 'book.form.tags'|trans }}</dt>
+                            <dd>
+                                {% for tag in book.tags %}<a class="badge tag-chip text-decoration-none" href="{{ path('tag_show', {slug: tag.slug}) }}">{{ tag.name }}</a>{% endfor %}
+                            </dd>
+                        {% endif %}
 
-        {% if book.updatedAt is not null %}
-            <dt class="col-sm-3">{{ 'book.show.updated'|trans }}</dt>
-            <dd class="col-sm-9">{{ book.updatedAt|date('d.m.Y') }}</dd>
-        {% endif %}
-    </dl>
+                        {% if book.updatedAt is not null %}
+                            <dt>{{ 'book.show.updated'|trans }}</dt>
+                            <dd>{{ book.updatedAt|date('d.m.Y') }}</dd>
+                        {% endif %}
+                    </dl>
+                </div>
+            </div>
 
-    {% if app.user %}
-    {% block read_state %}
-        <section class="mb-4">
-            {% if readBook %}
-                <h2 class="h5">
-                    {% include 'book/_read_status.html.twig' with {badge: true} only %}
-                </h2>
-                <dl class="row">
-                    <dt class="col-sm-3">{{ 'reading.show.rating'|trans }}</dt>
-                    <dd class="col-sm-9">{% include 'book/_read_status.html.twig' with {badge: false, rating: readBook.rating} only %}</dd>
-
-                    <dt class="col-sm-3">{{ 'reading.show.read_on'|trans }}</dt>
-                    <dd class="col-sm-9">{{ readBook.readOn|date('d.m.Y') }}</dd>
-
-                    {% if readBook.comment %}
-                        <dt class="col-sm-3">{{ 'reading.show.comment'|trans }}</dt>
-                        <dd class="col-sm-9">{{ readBook.comment|nl2br }}</dd>
-                    {% endif %}
-                </dl>
+            {% if app.user and readBook %}
                 <form method="post" action="{{ path('book_read_remove', {id: book.id}) }}" onsubmit="return confirm({{ 'reading.remove.confirm'|trans|json_encode(constant('JSON_UNESCAPED_UNICODE')) }});">
                     <input type="hidden" name="_token" value="{{ csrf_token('read_remove') }}">
-                    <button type="submit" class="btn btn-outline-danger">{{ 'reading.remove.submit'|trans }}</button>
+                    <button type="submit" class="btn btn-outline-danger w-100">{{ 'reading.remove.submit'|trans }}</button>
                 </form>
-            {% elseif readForm %}
-                <h2 class="h5">{{ 'reading.form.heading'|trans }}</h2>
-                {{ form(readForm) }}
             {% endif %}
-        </section>
-    {% endblock %}
-    {% block comments %}
-        <section id="comments">
-            <h2 class="h5">{{ 'comments.heading'|trans }}</h2>
-            {% for entry in comments %}
-                <article class="border rounded p-3 mb-2">
-                    <p class="mb-1 text-body-secondary small">
-                        {{ entry.email|mask_email }}
-                        <span class="badge text-bg-secondary ms-1 num">{{ 'book.index.rating'|trans({'%rating%': entry.rating}) }}</span>
-                    </p>
-                    <p class="mb-0">{{ entry.comment|nl2br }}</p>
-                </article>
-            {% else %}
-                <p class="text-body-secondary">{{ 'comments.empty'|trans }}</p>
-            {% endfor %}
-        </section>
-    {% endblock %}
-    {% endif %}
+        </aside>
+
+        <div class="reading-column">
+            {% if book.description %}
+                <section>
+                    <h2 class="section-heading">{{ 'book.form.description'|trans }}</h2>
+                    <p class="reading-text">{{ book.description|nl2br }}</p>
+                </section>
+            {% endif %}
+
+            {% if app.user %}
+                {% if not readBook and readForm %}
+                    <section>
+                        <div class="card card-roomy">
+                            <div class="card-body">
+                                <h2 class="section-heading">{{ 'reading.form.heading'|trans }}</h2>
+                                {# form-roomy belongs on the <form> only: attr passed to form() would also land on the inner div. #}
+                                {{ form_start(readForm, {attr: {class: 'form-roomy'}}) }}
+                                    {{ form_widget(readForm) }}
+                                {{ form_end(readForm, {render_rest: false}) }}
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if readBook and readBook.comment %}
+                    <section>
+                        <h2 class="section-heading">{{ 'reading.show.comment'|trans }}</h2>
+                        <p class="reading-text">{{ readBook.comment|nl2br }}</p>
+                    </section>
+                {% endif %}
+
+                <section id="comments">
+                    <h2 class="section-heading">{{ 'comments.heading'|trans }}</h2>
+                    {% for entry in comments %}
+                        <article class="card card-roomy mb-3">
+                            <div class="card-body">
+                                <p class="mb-2 text-body-secondary small">
+                                    {{ entry.email|mask_email }}
+                                    <span class="badge text-bg-secondary ms-1 num">{{ 'book.index.rating'|trans({'%rating%': entry.rating}) }}</span>
+                                </p>
+                                <p class="reading-text mb-0">{{ entry.comment|nl2br }}</p>
+                            </div>
+                        </article>
+                    {% else %}
+                        <p class="text-body-secondary">{{ 'comments.empty'|trans }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

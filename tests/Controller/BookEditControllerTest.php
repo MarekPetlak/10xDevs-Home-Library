@@ -83,6 +83,10 @@ final class BookEditControllerTest extends WebTestCase
         self::assertSelectorTextContains('textarea[name="book[description]"]', 'Dramat romantyczny.');
         self::assertSelectorNotExists('button[name="book[confirm_duplicate]"]');
         self::assertSelectorNotExists('.alert-warning');
+        self::assertSelectorExists('.card.card-roomy form[name="book"]');
+        self::assertSelectorExists('.col-md-6 input[name="book[isbn]"]');
+        self::assertSelectorExists('.col-md-6 input[name="book[publicationYear]"]');
+        self::assertSelectorNotExists('.page-subtitle');
     }
 
     public function testValidSaveChangesAllFieldsAndRedirectsWithFlash(): void

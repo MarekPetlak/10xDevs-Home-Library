@@ -46,11 +46,13 @@ book:
         edit: Edytuj
         delete: Usuń
         updated: Zaktualizowano
+        details: Szczegóły książki
     delete:
         confirm: Książka zniknie ze wszystkich list. Oceny i komentarze innych użytkowników zostaną zachowane. Kontynuować?
     new:
         title: Dodaj książkę
         heading: Dodaj książkę do wspólnej kolekcji
+        subtitle: Książka będzie widoczna dla wszystkich czytelników.
     edit:
         title: Edytuj książkę
         heading: Edytuj książkę
@@ -58,13 +60,13 @@ book:
     form:
         title: Tytuł
         authors: Autorzy
-        authors_help: imię i nazwisko, oddziel autorów przecinkami
+        authors_help: Imię i nazwisko, oddziel autorów przecinkami.
         isbn: ISBN
         publication_year: Rok wydania
         category: Kategoria
         category_placeholder: Wybierz kategorię
         tags: Tagi
-        tags_help: do pięciu, oddzielone przecinkami
+        tags_help: Do pięciu, oddzielone przecinkami.
         description: Opis
         submit: Zapisz książkę
         confirm_duplicate: Dodaj mimo to
@@ -112,16 +114,15 @@ comments:
 reading:
     form:
         heading: Oznacz jako przeczytaną
-        rating: Ocena (1-5)
+        rating: Ocena (1–5)
         read_on: Data przeczytania
         comment: Komentarz
         submit: Zapisz jako przeczytaną
     show:
-        rating: Twoja ocena
-        read_on: Data przeczytania
-        comment: Twój komentarz
+        read_on: Przeczytana
+        comment: Mój komentarz
     remove:
-        submit: Usuń moje oznaczenie jako przeczytanej
+        submit: Usuń oznaczenie jako przeczytanej
         confirm: Usunięcie oznaczenia skasuje Twoją ocenę, datę przeczytania i komentarz. Kontynuować?
     error:
         invalid_token: Nie udało się usunąć oznaczenia, bo strona jest nieaktualna. Odśwież stronę i spróbuj ponownie.

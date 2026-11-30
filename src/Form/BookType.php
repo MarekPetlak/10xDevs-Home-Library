@@ -33,10 +33,13 @@ final class BookType extends AbstractType
             ])
             ->add('isbn', TextType::class, [
                 'label' => 'book.form.isbn',
+                // row_attr replaces the theme's default mb-3, so it is repeated here.
+                'row_attr' => ['class' => 'mb-3 col-md-6'],
             ])
             ->add('publicationYear', IntegerType::class, [
                 'label' => 'book.form.publication_year',
                 'required' => true,
+                'row_attr' => ['class' => 'mb-3 col-md-6'],
             ])
             ->add('category', EnumType::class, [
                 'class' => Category::class,

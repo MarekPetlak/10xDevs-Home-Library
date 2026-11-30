@@ -53,6 +53,13 @@ final class BookControllerTest extends WebTestCase
         }
         self::assertSelectorTextContains('nav a[href="/books/new"]', 'Dodaj książkę');
         self::assertSelectorTextContains('select[name="book[category]"]', 'Literatura faktu');
+        self::assertSelectorTextContains('.page-subtitle', 'Książka będzie widoczna dla wszystkich czytelników.');
+        self::assertSelectorExists('.card.card-roomy form[name="book"]');
+        self::assertSelectorExists('.card form.form-roomy > div.row');
+        // attr passed to form() lands on <form> and on the inner div#book: the grid row must be on the div only, or the gutters double.
+        self::assertSelectorNotExists('.card form.row');
+        self::assertSelectorExists('.col-md-6 input[name="book[isbn]"]');
+        self::assertSelectorExists('.col-md-6 input[name="book[publicationYear]"]');
     }
 
     public function testValidSubmitPersistsBookAndRedirectsWithFlash(): void

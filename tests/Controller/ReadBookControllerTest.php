@@ -59,6 +59,15 @@ final class ReadBookControllerTest extends WebTestCase
         self::assertInputValueSame('mark_read[readOn]', '2026-11-11');
     }
 
+    public function testUnreadBookFormIsACardWithRatingTiles(): void
+    {
+        $crawler = $this->client->request('GET', $this->showUrl());
+
+        self::assertCount(5, $crawler->filter('.rating-choices input[type="radio"][name="mark_read[rating]"]'));
+        self::assertCount(1, $crawler->filter('.card form[name="mark_read"]'));
+        self::assertSame('Oznacz jako przeczytaną', trim($crawler->filter('.card h2')->text()));
+    }
+
     public function testValidSubmitStoresRatingDateCommentAndUser(): void
     {
         $this->submit(['mark_read[rating]' => '4', 'mark_read[readOn]' => '2026-10-01', 'mark_read[comment]' => '  Świetna  ']);
@@ -79,6 +88,40 @@ final class ReadBookControllerTest extends WebTestCase
         self::assertSame('Świetna', $rows[0]->getComment());
         self::assertSame('anna@example.com', $rows[0]->getUser()->getEmail());
         self::assertSame($this->book->getId(), $rows[0]->getBook()->getId());
+    }
+
+    public function testReadBookShowsStatusCardWithMyCommentAndSingleMetaList(): void
+    {
+        $this->submit(['mark_read[rating]' => '4', 'mark_read[readOn]' => '2026-10-01', 'mark_read[comment]' => 'Zapamiętana uwaga']);
+        $crawler = $this->client->followRedirect();
+
+        self::assertCount(1, $crawler->filter('aside .badge.text-bg-success'));
+        self::assertStringContainsString('4/5', $crawler->filter('aside .status-rating')->text());
+        self::assertSame('4', trim($crawler->filter('aside .status-rating-value')->text()));
+        self::assertStringContainsString('01.10.2026', $crawler->filter('aside')->text());
+        self::assertCount(1, $crawler->filter('dl'));
+        self::assertSelectorExists('form[action$="/read/remove"]');
+        self::assertStringContainsString('Zapamiętana uwaga', $crawler->filter('.reading-column')->text());
+        self::assertStringNotContainsString('Zapamiętana uwaga', $crawler->filter('section#comments')->text());
+    }
+
+    public function testReadBookWithoutCommentHasNoMyCommentSection(): void
+    {
+        $this->submit(['mark_read[rating]' => '4']);
+        $crawler = $this->client->followRedirect();
+
+        self::assertCount(1, $crawler->filter('aside .badge.text-bg-success'));
+        self::assertStringNotContainsString('Mój komentarz', $crawler->filter('.reading-column')->text());
+    }
+
+    public function testUnreadBookHasNoStatusCardAndNoMyCommentSection(): void
+    {
+        $crawler = $this->client->request('GET', $this->showUrl());
+
+        self::assertSelectorNotExists('.status-rating');
+        self::assertSelectorNotExists('.badge.text-bg-success');
+        self::assertCount(1, $crawler->filter('dl'));
+        self::assertStringNotContainsString('Mój komentarz', $crawler->filter('.reading-column')->text());
     }
 
     public function testBlankCommentIsStoredAsNull(): void

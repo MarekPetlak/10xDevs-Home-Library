@@ -1,0 +1,19 @@
+{#
+    The add/edit-book form inside a roomy card, shared so both pages stay identical.
+    Input: form; optional duplicates (list of DuplicateMatch) and hint (see _duplicate_warning).
+#}
+{% if duplicates is defined and duplicates is not empty %}
+    {{ include('book/_duplicate_warning.html.twig', hint is defined ? {hint: hint} : {}) }}
+{% else %}
+    {# The confirm button only exists next to the warning; mark it rendered so form() skips it. #}
+    {% do form.confirm_duplicate.setRendered %}
+{% endif %}
+
+<div class="card card-roomy">
+    <div class="card-body">
+        {# attr on form() lands on BOTH <form> and the inner div#book, so the grid row and the roomy class are set separately. #}
+        {{ form_start(form, {attr: {class: 'form-roomy'}}) }}
+            {{ form_widget(form, {attr: {class: 'row'}}) }}
+        {{ form_end(form, {render_rest: false}) }}
+    </div>
+</div>

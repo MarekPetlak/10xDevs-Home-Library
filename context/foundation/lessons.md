@@ -29,3 +29,10 @@
 - **Problem**: A column-collation `ALTER` needed MariaDB 10.10+ and rebuilds and locks the whole table, but the migration said neither. On an older server it would fail with a cryptic SQL error, and the lock was invisible to whoever deploys it.
 - **Rule**: A migration that changes a collation, column type or index on a populated table states its minimum engine version and its table rebuild or lock behaviour in a comment, and aborts with a clear message (`abortIf`) when the platform cannot run it.
 - **Applies to**: Doctrine migrations that alter existing columns or indexes.
+
+## Pass layout classes to form_start and form_widget, not to form()'s attr
+
+- **Context**: templates/book/_form_card.html.twig:14-16 and templates/book/show.html.twig:88 (ui-improvements review, F5)
+- **Problem**: `form(form, {attr: {class: 'row form-roomy'}})` puts the class on the `<form>` element and also on the inner compound `div#book`. The Bootstrap `row` class was applied twice, the negative gutters doubled, and the inputs stopped 24 px short of the card edge. It surfaced only at the visual gate of the last phase and changed the plan's contract.
+- **Rule**: When a class must land on only one of the two elements (a grid `row`, spacing, sizing), render the form in parts: `form_start(form, {attr: {...}})` for the `<form>` element and `form_widget(form, {attr: {...}})` for the inner container. Use `form(form, {attr})` only for classes that are safe on both, and pin the intended structure with a test (for example `assertSelectorNotExists('.card form.row')`).
+- **Applies to**: Twig templates that render a Symfony form inside a Bootstrap grid or card.
