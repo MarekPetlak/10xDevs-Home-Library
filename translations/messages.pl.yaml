@@ -118,11 +118,10 @@ reading:
         comment: Komentarz
         submit: Zapisz jako przeczytaną
     show:
-        rating: Twoja ocena
-        read_on: Data przeczytania
-        comment: Twój komentarz
+        read_on: Przeczytana
+        comment: Mój komentarz
     remove:
-        submit: Usuń moje oznaczenie jako przeczytanej
+        submit: Usuń oznaczenie jako przeczytanej
         confirm: Usunięcie oznaczenia skasuje Twoją ocenę, datę przeczytania i komentarz. Kontynuować?
     error:
         invalid_token: Nie udało się usunąć oznaczenia, bo strona jest nieaktualna. Odśwież stronę i spróbuj ponownie.

@@ -83,7 +83,7 @@ test.describe('reading record removal', () => {
 
     // Action: remove Anna's own record (the page asks for confirmation first).
     page.once('dialog', (dialog) => dialog.accept());
-    await page.getByRole('button', { name: 'Usuń moje oznaczenie jako przeczytanej' }).click();
+    await page.getByRole('button', { name: 'Usuń oznaczenie jako przeczytanej' }).click();
     await expect(page.getByText('Oznaczenie jako przeczytanej zostało usunięte.')).toBeVisible();
 
     // Anna's record is gone, Ola's comment is still there after a reload.

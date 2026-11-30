@@ -81,6 +81,39 @@ final class ReadBookControllerTest extends WebTestCase
         self::assertSame($this->book->getId(), $rows[0]->getBook()->getId());
     }
 
+    public function testReadBookShowsStatusCardWithMyCommentAndSingleMetaList(): void
+    {
+        $this->submit(['mark_read[rating]' => '4', 'mark_read[readOn]' => '2026-10-01', 'mark_read[comment]' => 'Zapamiętana uwaga']);
+        $crawler = $this->client->followRedirect();
+
+        self::assertCount(1, $crawler->filter('aside .badge.text-bg-success'));
+        self::assertStringContainsString('4/5', $crawler->filter('aside .status-rating')->text());
+        self::assertStringContainsString('01.10.2026', $crawler->filter('aside')->text());
+        self::assertCount(1, $crawler->filter('dl'));
+        self::assertSelectorExists('form[action$="/read/remove"]');
+        self::assertStringContainsString('Zapamiętana uwaga', $crawler->filter('.reading-column')->text());
+        self::assertStringNotContainsString('Zapamiętana uwaga', $crawler->filter('section#comments')->text());
+    }
+
+    public function testReadBookWithoutCommentHasNoMyCommentSection(): void
+    {
+        $this->submit(['mark_read[rating]' => '4']);
+        $crawler = $this->client->followRedirect();
+
+        self::assertCount(1, $crawler->filter('aside .badge.text-bg-success'));
+        self::assertStringNotContainsString('Mój komentarz', $crawler->filter('.reading-column')->text());
+    }
+
+    public function testUnreadBookHasNoStatusCardAndNoMyCommentSection(): void
+    {
+        $crawler = $this->client->request('GET', $this->showUrl());
+
+        self::assertSelectorNotExists('.status-rating');
+        self::assertSelectorNotExists('.badge.text-bg-success');
+        self::assertCount(1, $crawler->filter('dl'));
+        self::assertStringNotContainsString('Mój komentarz', $crawler->filter('.reading-column')->text());
+    }
+
     public function testBlankCommentIsStoredAsNull(): void
     {
         $this->submit(['mark_read[rating]' => '3', 'mark_read[comment]' => "  \n "]);

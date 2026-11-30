@@ -322,33 +322,33 @@ None: no schema, routes or stored data change. Translation keys change in place;
 
 #### Automated
 
-- [x] 1.1 Twig and translation lint pass
-- [x] 1.2 Form and controller tests pass
-- [x] 1.3 Static analysis passes
-- [x] 1.4 UI-contract scan prints nothing
-- [x] 1.5 Untouched views keep their baselines
+- [x] 1.1 Twig and translation lint pass — 2202ac6
+- [x] 1.2 Form and controller tests pass — 2202ac6
+- [x] 1.3 Static analysis passes — 2202ac6
+- [x] 1.4 UI-contract scan prints nothing — 2202ac6
+- [x] 1.5 Untouched views keep their baselines — 2202ac6
 
 #### Manual
 
-- [x] 1.6 `/books/new` at 1280 px matches "Dodaj książkę.png"
-- [x] 1.7 `/books/{id}/edit` for an own book shows the same card without the subtitle and keeps its back link
-- [x] 1.8 Duplicate warning and validation errors still show correctly with the card, and "Dodaj mimo to" still saves the book
+- [x] 1.6 `/books/new` at 1280 px matches "Dodaj książkę.png" — 2202ac6
+- [x] 1.7 `/books/{id}/edit` for an own book shows the same card without the subtitle and keeps its back link — 2202ac6
+- [x] 1.8 Duplicate warning and validation errors still show correctly with the card, and "Dodaj mimo to" still saves the book — 2202ac6
 
 ### Phase 2: Book detail: skeleton and read state
 
 #### Automated
 
-- [ ] 2.1 Twig and translation lint pass
-- [ ] 2.2 Detail, privacy and edit tests pass
-- [ ] 2.3 UI-contract scan prints nothing
-- [ ] 2.4 Behavioural E2E passes with the new button text
-- [ ] 2.5 Untouched views keep their baselines
+- [x] 2.1 Twig and translation lint pass
+- [x] 2.2 Detail, privacy and edit tests pass
+- [x] 2.3 UI-contract scan prints nothing
+- [x] 2.4 Behavioural E2E passes with the new button text
+- [x] 2.5 Untouched views keep their baselines
 
 #### Manual
 
-- [ ] 2.6 A read book at 1280 px matches "Szczegóły książki.png"
-- [ ] 2.7 Unread, anonymous and no-comment variants show no status card, no "Mój komentarz" and no comments block as appropriate
-- [ ] 2.8 The owner sees Edytuj and Usuń on the right of the title row; a non-owner does not
+- [x] 2.6 A read book at 1280 px matches "Szczegóły książki.png"
+- [x] 2.7 Unread, anonymous and no-comment variants show no status card, no "Mój komentarz" and no comments block as appropriate
+- [x] 2.8 The owner sees Edytuj and Usuń on the right of the title row; a non-owner does not
 
 ### Phase 3: Book detail: unread state
 

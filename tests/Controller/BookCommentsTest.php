@@ -97,13 +97,13 @@ final class BookCommentsTest extends WebTestCase
 
     public function testViewersOwnCommentIsNotRepeatedInTheBlock(): void
     {
-        $this->read($this->anna, 4, 'Mój komentarz', '2026-09-15');
+        $this->read($this->anna, 4, 'Własna uwaga Anny', '2026-09-15');
         $this->client->loginUser($this->anna);
 
         $this->client->request('GET', $this->showUrl());
 
-        self::assertSame(1, substr_count($this->html(), 'Mój komentarz'));
-        self::assertStringNotContainsString('Mój komentarz', $this->commentsBlock());
+        self::assertSame(1, substr_count($this->html(), 'Własna uwaga Anny'));
+        self::assertStringNotContainsString('Własna uwaga Anny', $this->commentsBlock());
     }
 
     public function testRemovingTheReadRecordRemovesTheCommentFromOthers(): void
@@ -152,6 +152,9 @@ final class BookCommentsTest extends WebTestCase
         self::assertSelectorNotExists('#comments');
         self::assertSelectorNotExists('form[name="mark_read"]');
         self::assertSelectorNotExists('form[action$="/read/remove"]');
+        self::assertSelectorNotExists('.status-rating');
+        self::assertSelectorNotExists('.badge.text-bg-success');
+        self::assertSelectorCount(1, 'dl');
     }
 
     private function read(User $user, int $rating, ?string $comment, string $readOn): void
